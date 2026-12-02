@@ -1,0 +1,85 @@
+name: tidy
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tidy repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          unzip -q backend.zip
+          unzip -q mobile.zip
+          git rm -q backend.zip mobile.zip
+          rm -rf mobile/.idea mobile/.flutter-plugins-dependencies
+          find backend -name '__pycache__' -prune -exec rm -rf {} + || true
+          rm -f backend/db.sqlite3 backend/.env
+          curl -sL -o VisionMate.apk https://github.com/ahmedmohamed33313/visionmate-app/raw/main/VisionMate.apk
+          test "$(stat -c %s VisionMate.apk)" -gt 1000000
+          gh release create v1.0.0 VisionMate.apk --title "VisionMate v1.0.0 (Android APK)" --notes "Android APK. Install it (allow unknown sources), then set the Server address on the login screen to your running backend."
+          rm VisionMate.apk
+          cat > .gitignore <<'EOF'
+          .env
+          *.sqlite3
+          __pycache__/
+          venv/
+          .venv/
+          .idea/
+          build/
+          .dart_tool/
+          .flutter-plugins-dependencies
+          *.apk
+          *.jks
+          key.properties
+          EOF
+          cat > LICENSE <<'EOF'
+          MIT License
+
+          Copyright (c) 2026 Ahmed Mohamed Hakem
+
+          Permission is hereby granted, free of charge, to any person obtaining a copy
+          of this software and associated documentation files (the "Software"), to deal
+          in the Software without restriction, including without limitation the rights
+          to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+          copies of the Software, and to permit persons to whom the Software is
+          furnished to do so, subject to the following conditions:
+
+          The above copyright notice and this permission notice shall be included in all
+          copies or substantial portions of the Software.
+
+          THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+          IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+          FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+          AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+          LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+          OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+          SOFTWARE.
+          EOF
+          cat >> README.md <<'EOF'
+
+          ## Download
+          The Android APK is on the [Releases](https://github.com/ahmedmohamed33313/visionmate-source/releases) page.
+
+          ## Features
+          - Photo to spoken description in Egyptian Arabic or English
+          - Ask follow-up questions about the photo (typed or by voice)
+          - JWT login, per-user history, settings (language, speech rate, high contrast) and an emergency contact
+          - Server voice (Gemini TTS) with automatic fallback to the phone's voice
+          - Backend tests with pytest, app tests with flutter test
+
+          ## Project layout
+          - `backend/` Django REST API, see `backend/README.md`
+          - `mobile/` Flutter Android app, see `mobile/README.md`
+
+          ## License
+          MIT, see [LICENSE](LICENSE).
+          EOF
+          git config user.name "Ahmed Mohamed Hakem"
+          git config user.email "363196770+ahmedmohamed33313@users.noreply.github.com"
+          git add -A
+          git commit -m "Make code browsable: unzip backend and mobile, add license and gitignore, APK to Releases"
+          git push
