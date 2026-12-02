@@ -1,0 +1,12 @@
+.env
+*.sqlite3
+__pycache__/
+venv/
+.venv/
+.idea/
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+*.apk
+*.jks
+key.properties

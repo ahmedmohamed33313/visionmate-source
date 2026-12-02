@@ -32,3 +32,20 @@ flutter build apk --release --dart-define=API_BASE_URL=https://<your-backend-hos
 Descriptions are spoken with the server's Gemini voice. If it is unavailable (quota, no internet, playback problem) the app falls back to the phone's voice and shows a small note saying so.
 
 Spoken descriptions are assistive guidance, not a guarantee of safe navigation.
+
+## Download
+The Android APK is on the [Releases](https://github.com/ahmedmohamed33313/visionmate-source/releases) page.
+
+## Features
+- Photo to spoken description in Egyptian Arabic or English
+- Ask follow-up questions about the photo (typed or by voice)
+- JWT login, per-user history, settings (language, speech rate, high contrast) and an emergency contact
+- Server voice (Gemini TTS) with automatic fallback to the phone's voice
+- Backend tests with pytest, app tests with flutter test
+
+## Project layout
+- `backend/` Django REST API, see `backend/README.md`
+- `mobile/` Flutter Android app, see `mobile/README.md`
+
+## License
+MIT, see [LICENSE](LICENSE).
