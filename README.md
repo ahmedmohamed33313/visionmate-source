@@ -36,6 +36,15 @@ Spoken descriptions are assistive guidance, not a guarantee of safe navigation.
 ## Download
 The Android APK is on the [Releases](https://github.com/ahmedmohamed33313/visionmate-source/releases) page.
 
+## Screenshots
+These are renders of the app's real screens, produced by the Flutter widget tests (`mobile/test/goldens/`) with sample data. They are not photos from a physical phone.
+
+| Home | Description result |
+|---|---|
+| <img src="mobile/test/goldens/04_home.png" width="240"> | <img src="mobile/test/goldens/06_assist_result.png" width="240"> |
+| **History** | **Settings** |
+| <img src="mobile/test/goldens/08_history.png" width="240"> | <img src="mobile/test/goldens/10_settings.png" width="240"> |
+
 ## Features
 - Photo to spoken description in Egyptian Arabic or English
 - Ask follow-up questions about the photo (typed or by voice)
