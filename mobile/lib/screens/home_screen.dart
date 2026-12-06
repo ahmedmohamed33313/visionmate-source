@@ -12,6 +12,8 @@ import '../widgets/vm_widgets.dart';
 import 'assist_screen.dart';
 import 'device_screen.dart';
 import 'emergency_contact_screen.dart';
+import 'handwriting_screen.dart';
+import 'letter_screen.dart';
 import 'history_screen.dart';
 import 'login_screen.dart';
 import 'settings_screen.dart';
@@ -182,6 +184,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       : tr('صوّر أو ارفع صورة، وأنا أوصفها وأجاوب أسئلتك'),
                   highlight: true,
                   onTap: () => _open(AssistScreen()),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Reveal(
+                index: 3,
+                child: ActionCard(
+                  icon: Icons.gesture,
+                  title: tr('قراءة خط اليد'),
+                  subtitle: tr('صفحة كاملة أو حرف واحد، وأنا أقراه بصوت'),
+                  onTap: () => _open(HandwritingHubScreen(
+                        pageMode: (context) => HandwritingScreen(embedded: true),
+                      )),
                 ),
               ),
               const SizedBox(height: 22),
