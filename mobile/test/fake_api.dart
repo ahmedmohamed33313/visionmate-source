@@ -18,6 +18,8 @@ class FakeApi implements VisionMateApi {
   EmergencyContact storedContact = const EmergencyContact();
   bool sessionValid = true;
   int analyzeCalls = 0;
+  int handwritingCalls = 0;
+  HandwritingResult? handwritingResult;
   String? lastQuestion;
 
   User _user = const User(id: 1, email: 'shehab@example.com', fullName: 'شهاب');
@@ -74,6 +76,40 @@ class FakeApi implements VisionMateApi {
           patch['notify_on_failure'] as bool? ?? storedContact.notifyOnFailure,
     );
     return storedContact;
+  }
+
+  LetterResult? letterResult;
+  int letterCalls = 0;
+
+  @override
+  Future<LetterResult> recognizeLetter(
+    Uint8List bytes, {
+    required String filename,
+    String? language,
+  }) async {
+    letterCalls += 1;
+    if (failWith != null) throw failWith!;
+    return letterResult ??
+        const LetterResult(letter: 'ب', nameAr: 'باء', nameEn: 'beh', confidence: 0.9);
+  }
+
+  @override
+  Future<HandwritingResult> handwriting(
+    Uint8List bytes, {
+    required String filename,
+    String? language,
+  }) async {
+    handwritingCalls += 1;
+    if (failWith != null) throw failWith!;
+    return handwritingResult ??
+        const HandwritingResult(
+          text: 'اشتري لبن وخبز',
+          lines: ['اشتري لبن وخبز'],
+          language: 'ar',
+          engine: 'gemini',
+          model: 'test-model',
+          latencyMs: 1200,
+        );
   }
 
   @override
