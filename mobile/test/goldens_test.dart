@@ -16,6 +16,8 @@ import 'package:visionmate_app/screens/device_screen.dart';
 import 'package:visionmate_app/screens/emergency_contact_screen.dart';
 import 'package:visionmate_app/screens/history_detail_screen.dart';
 import 'package:visionmate_app/screens/history_screen.dart';
+import 'package:visionmate_app/screens/handwriting_screen.dart';
+import 'package:visionmate_app/screens/letter_screen.dart';
 import 'package:visionmate_app/screens/home_screen.dart';
 import 'package:visionmate_app/screens/login_screen.dart';
 import 'package:visionmate_app/screens/register_screen.dart';
@@ -132,6 +134,25 @@ void main() {
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$golden.png'));
   }
 
+  Future<void> handwritingHub(WidgetTester tester, Session session, String golden,
+      {bool letter = false}) async {
+    tester.view.physicalSize = const Size(1080, 2160);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(_harness(
+      session,
+      HandwritingHubScreen(pageMode: (context) => HandwritingScreen(embedded: true)),
+      VmTheme.build(VmMode.dark),
+    ));
+    await tester.pumpAndSettle();
+    if (letter) {
+      await tester.tap(find.text('حرف واحد'));
+      await tester.pumpAndSettle();
+    }
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$golden.png'));
+  }
+
   testWidgets('screens en', (tester) async {
     final en = _session();
     en.settings = en.settings.copyWith(language: 'en');
@@ -170,6 +191,11 @@ void main() {
       _session(api: FakeApi(failWith: const ApiException('ai_timeout', 'slow', retryable: true))),
       '07_assist_failed',
     );
+  });
+
+  testWidgets('screens h', (tester) async {
+    await handwritingHub(tester, _session(), '20_handwriting_page');
+    await handwritingHub(tester, _session(), '21_handwriting_letter', letter: true);
   });
 
   testWidgets('screens c', (tester) async {
