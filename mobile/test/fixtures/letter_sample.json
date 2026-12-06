@@ -1,0 +1,45 @@
+{
+ "found": true,
+ "letter": "ب",
+ "name_ar": "باء",
+ "name_en": "beh",
+ "confidence": 0.986,
+ "top3": [
+  {
+   "letter": "ب",
+   "name_ar": "باء",
+   "name_en": "beh",
+   "probability": 0.986
+  },
+  {
+   "letter": "ي",
+   "name_ar": "ياء",
+   "name_en": "yeh",
+   "probability": 0.0013
+  },
+  {
+   "letter": "ر",
+   "name_ar": "راء",
+   "name_en": "reh",
+   "probability": 0.0011
+  }
+ ],
+ "spoken": {
+  "ar": "الحرف باء",
+  "en": "The letter is beh"
+ },
+ "model": "ahcd-cnn-291k",
+ "pipeline": {
+  "merged_dots": 1,
+  "angle": -8.0,
+  "scale": 0.65
+ },
+ "speak": "الحرف باء",
+ "language": "ar",
+ "latency_ms": 212,
+ "image": {
+  "width": 320,
+  "height": 320,
+  "mime": "image/png"
+ }
+}
