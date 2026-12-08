@@ -1,7 +1,7 @@
 name: visionmate_app
 description: VisionMate - a smart vision assistant for blind and low-vision users.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.2.0+120
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
