@@ -206,82 +206,6 @@ class Analysis {
       );
 }
 
-/// One guess from the single-letter recognizer (top-3 list).
-class LetterGuess {
-  final String letter;
-  final String nameAr;
-  final String nameEn;
-  final double probability;
-
-  const LetterGuess({
-    required this.letter,
-    this.nameAr = '',
-    this.nameEn = '',
-    this.probability = 0,
-  });
-
-  factory LetterGuess.fromJson(Map<String, dynamic> json) => LetterGuess(
-        letter: json['letter'] as String? ?? '',
-        nameAr: json['name_ar'] as String? ?? '',
-        nameEn: json['name_en'] as String? ?? '',
-        probability: (json['probability'] as num?)?.toDouble() ?? 0,
-      );
-}
-
-/// Result of POST /api/vision/letter/: one handwritten letter read by a small
-/// CNN on the server (not by the scene-description model).
-class LetterResult {
-  final String letter;
-  final String nameAr;
-  final String nameEn;
-  final double confidence;
-  final List<LetterGuess> top3;
-  final String speak;
-  final String model;
-  final int latencyMs;
-
-  /// How many dots were merged into the letter (Arabic letters differ by dots).
-  final int mergedDots;
-
-  const LetterResult({
-    required this.letter,
-    this.nameAr = '',
-    this.nameEn = '',
-    this.confidence = 0,
-    this.top3 = const <LetterGuess>[],
-    this.speak = '',
-    this.model = '',
-    this.latencyMs = 0,
-    this.mergedDots = 0,
-  });
-
-  factory LetterResult.fromJson(Map<String, dynamic> json) => LetterResult(
-        letter: json['letter'] as String? ?? '',
-        nameAr: json['name_ar'] as String? ?? '',
-        nameEn: json['name_en'] as String? ?? '',
-        confidence: (json['confidence'] as num?)?.toDouble() ?? 0,
-        top3: ((json['top3'] as List<dynamic>?) ?? const <dynamic>[])
-            .map((e) => LetterGuess.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        speak: json['speak'] as String? ?? '',
-        model: json['model'] as String? ?? '',
-        latencyMs: json['latency_ms'] as int? ?? 0,
-        mergedDots:
-            ((json['pipeline'] as Map<String, dynamic>?)?['merged_dots'] as int?) ?? 0,
-      );
-
-  /// What to say out loud. Below 70% the letter is said with a hedge, because
-  /// the model is not sure and the user must not be told a guess as a fact.
-  String spokenText({bool english = false}) {
-    if (confidence >= 0.7) {
-      return english ? 'The letter is $nameEn' : 'الحرف $nameAr';
-    }
-    return english
-        ? 'It looks like $nameEn, but I am not sure'
-        : 'أظن الحرف $nameAr، بس مش متأكد';
-  }
-}
-
 class ApiException implements Exception {
   final String code;
   final String message;
@@ -392,44 +316,5 @@ class ServerHealth {
       provider: ai['provider'] as String? ?? '',
       model: ai['model'] as String? ?? '',
     );
-  }
-}
-
-/// Result of the handwriting reader (separate from the scene description).
-class HandwritingResult {
-  final String text;
-  final List<String> lines;
-  final String language;
-  final String engine;
-  final String model;
-  final int latencyMs;
-  final bool unclear;
-
-  const HandwritingResult({
-    required this.text,
-    this.lines = const [],
-    this.language = 'ar',
-    this.engine = '',
-    this.model = '',
-    this.latencyMs = 0,
-    this.unclear = false,
-  });
-
-  factory HandwritingResult.fromJson(Map<String, dynamic> json) => HandwritingResult(
-        text: json['text'] as String? ?? '',
-        lines: (json['lines'] as List<dynamic>? ?? const [])
-            .map((line) => line.toString())
-            .toList(),
-        language: json['language'] as String? ?? 'ar',
-        engine: json['engine'] as String? ?? '',
-        model: json['model'] as String? ?? '',
-        latencyMs: (json['latency_ms'] as num?)?.toInt() ?? 0,
-        unclear: json['unclear'] as bool? ?? false,
-      );
-
-  /// What to say out loud: a short lead-in, then the words on the page.
-  String spoken(String language) {
-    final lead = language == 'ar' ? 'المكتوب في الورقة:' : 'The handwriting says:';
-    return '$lead $text';
   }
 }
