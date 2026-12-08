@@ -178,6 +178,32 @@ class HttpVisionMateApi implements VisionMateApi {
   }
 
   @override
+  Future<HandwritingResult> handwriting(
+    Uint8List bytes, {
+    required String filename,
+    String? language,
+  }) async {
+    Future<http.StreamedResponse> send(Map<String, String> headers) async {
+      final request = http.MultipartRequest('POST', _uri('/api/vision/handwriting/'));
+      request.headers.addAll(headers);
+      request.files.add(http.MultipartFile.fromBytes('image', bytes,
+          filename: filename, contentType: _imageType(bytes, filename)));
+      if (language != null) request.fields['language'] = language;
+      return _client.send(request);
+    }
+
+    final access = await _currentAccess();
+    var response = await _sendStreamed(() => send(_headers(access: access)));
+    if (response.statusCode == 401) {
+      if (await _refresh()) {
+        response = await _sendStreamed(() => send(_headers()));
+      }
+    }
+    final body = await response.stream.bytesToString();
+    final data = _handleBody(response.statusCode, body);
+    return HandwritingResult.fromJson(data);
+  }
+
   Future<List<AnalysisSummary>> history() async {
     final response = await _authorized(
       (headers) => _client.get(_uri('/api/vision/history/'), headers: headers),
