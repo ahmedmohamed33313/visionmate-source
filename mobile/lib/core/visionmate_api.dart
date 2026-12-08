@@ -31,6 +31,13 @@ abstract class VisionMateApi {
     String? language,
   });
 
+  /// Reads handwriting (the separate handwriting button), not a scene.
+  Future<HandwritingResult> handwriting(
+    Uint8List bytes, {
+    required String filename,
+    String? language,
+  });
+
   Future<List<AnalysisSummary>> history();
 
   Future<Analysis> historyDetail(int id);
