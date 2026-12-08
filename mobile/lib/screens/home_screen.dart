@@ -13,7 +13,6 @@ import 'assist_screen.dart';
 import 'device_screen.dart';
 import 'emergency_contact_screen.dart';
 import 'handwriting_screen.dart';
-import 'letter_screen.dart';
 import 'history_screen.dart';
 import 'login_screen.dart';
 import 'settings_screen.dart';
@@ -192,10 +191,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: ActionCard(
                   icon: Icons.gesture,
                   title: tr('قراءة خط اليد'),
-                  subtitle: tr('صفحة كاملة أو حرف واحد، وأنا أقراه بصوت'),
-                  onTap: () => _open(HandwritingHubScreen(
-                        pageMode: (context) => HandwritingScreen(embedded: true),
-                      )),
+                  subtitle: tr('صفحة كاملة بخط اليد، وأنا أقراها بصوت'),
+                  onTap: () => _open(HandwritingScreen()),
                 ),
               ),
               const SizedBox(height: 22),
