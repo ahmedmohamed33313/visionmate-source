@@ -165,6 +165,19 @@ class Session extends ChangeNotifier {
     return result;
   }
 
+  /// Handwriting reading: its own request and its own spoken result.
+  Future<HandwritingResult?> readHandwriting(Uint8List bytes,
+      {String filename = 'handwriting.jpg'}) async {
+    HandwritingResult? result;
+    final ok = await _run(() async {
+      result = await api.handwriting(bytes, filename: filename, language: settings.language);
+    });
+    if (ok && result != null && settings.autoSpeakResults) {
+      await speech.speak(result!.spoken(settings.language), urgent: true, natural: true);
+    }
+    return result;
+  }
+
   Future<void> repeatLastDescription() async {
     final text = lastDescription;
     if (text == null || text.isEmpty) return;
