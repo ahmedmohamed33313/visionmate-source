@@ -12,6 +12,9 @@ class FakeApi implements VisionMateApi {
   }) : items = history;
 
   ApiException? failWith;
+
+  int handwritingCalls = 0;
+  HandwritingResult? handwritingResult;
   Analysis? analysis;
   final List<AnalysisSummary> items;
   UserSettings storedSettings = const UserSettings();
@@ -123,4 +126,23 @@ class FakeApi implements VisionMateApi {
 
   @override
   Future<ServerHealth> health() async => const ServerHealth(aiConfigured: true, provider: 'gemini', model: 'test');
+
+  Future<HandwritingResult> handwriting(
+    Uint8List bytes, {
+    required String filename,
+    String? language,
+  }) async {
+    handwritingCalls += 1;
+    if (failWith != null) throw failWith!;
+    return handwritingResult ??
+        const HandwritingResult(
+          text: 'اشتري لبن وخبز',
+          lines: ['اشتري لبن وخبز'],
+          language: 'ar',
+          engine: 'gemini',
+          model: 'test-model',
+          latencyMs: 1200,
+        );
+  }
+
 }
