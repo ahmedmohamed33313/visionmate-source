@@ -318,3 +318,42 @@ class ServerHealth {
     );
   }
 }
+
+/// Result of the handwriting reader (separate from the scene description).
+class HandwritingResult {
+  final String text;
+  final List<String> lines;
+  final String language;
+  final String engine;
+  final String model;
+  final int latencyMs;
+  final bool unclear;
+
+  const HandwritingResult({
+    required this.text,
+    this.lines = const [],
+    this.language = 'ar',
+    this.engine = '',
+    this.model = '',
+    this.latencyMs = 0,
+    this.unclear = false,
+  });
+
+  factory HandwritingResult.fromJson(Map<String, dynamic> json) => HandwritingResult(
+        text: json['text'] as String? ?? '',
+        lines: (json['lines'] as List<dynamic>? ?? const [])
+            .map((line) => line.toString())
+            .toList(),
+        language: json['language'] as String? ?? 'ar',
+        engine: json['engine'] as String? ?? '',
+        model: json['model'] as String? ?? '',
+        latencyMs: (json['latency_ms'] as num?)?.toInt() ?? 0,
+        unclear: json['unclear'] as bool? ?? false,
+      );
+
+  /// What to say out loud: a short lead-in, then the words on the page.
+  String spoken(String language) {
+    final lead = language == 'ar' ? 'المكتوب في الورقة:' : 'The handwriting says:';
+    return '$lead $text';
+  }
+}
